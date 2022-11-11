@@ -20,7 +20,8 @@
         }
     },
     "require": {
-        "php": "^7.4 || ^8.0 || ^8.1"
+        "php": "^8.1",
+        "symfony/options-resolver": "^6.1"
     },
     "require-dev": {
         "symfony/finder": ">=2.3,<2.5-dev",

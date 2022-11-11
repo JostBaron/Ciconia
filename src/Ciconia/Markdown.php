@@ -9,7 +9,6 @@ use Ciconia\Event\EmitterInterface;
 use Ciconia\Event\EmitterTrait;
 use Ciconia\Renderer\RendererInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\OptionsResolver\OptionsResolverInterface;
 
 /**
  * Manages options and events
@@ -123,26 +122,6 @@ class Markdown implements EmitterInterface
     }
 
     /**
-     * @param OptionsResolverInterface $resolver
-     */
-    protected function setDefaultOptions(OptionsResolverInterface $resolver)
-    {
-        $resolver->setDefaults(array(
-            'tabWidth'       => 4,
-            'nestedTagLevel' => 3,
-            'strict'         => false,
-            'pygments'       => false
-        ));
-
-        $resolver->setAllowedTypes(array(
-            'tabWidth'       => 'integer',
-            'nestedTagLevel' => 'integer',
-            'strict'         => 'bool',
-            'pygments'       => 'bool'
-        ));
-    }
-
-    /**
      * {@inheritdoc}
      */
     protected function buildParameters(array $parameters = array())
@@ -159,7 +138,24 @@ class Markdown implements EmitterInterface
      */
     private function parseOptions(array $options = array())
     {
-        $this->setDefaultOptions($resolver = new OptionsResolver());
+        $resolver = new OptionsResolver();
+
+        $resolver->setDefaults([
+            'tabWidth'       => 4,
+            'nestedTagLevel' => 3,
+            'strict'         => false,
+            'pygments'       => false
+        ]);
+
+        $allowedTypes = [
+            'tabWidth'       => 'integer',
+            'nestedTagLevel' => 'integer',
+            'strict'         => 'bool',
+            'pygments'       => 'bool'
+        ];
+        foreach ($allowedTypes as $optionName => $allowedType) {
+            $resolver->setAllowedTypes($optionName, $allowedType);
+        }
 
         return $resolver->resolve($options);
     }
