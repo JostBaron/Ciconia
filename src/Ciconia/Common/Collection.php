@@ -188,7 +188,7 @@ class Collection implements \IteratorAggregate, \Countable
      *
      * @return \Traversable An instance of an object implementing <b>Iterator</b> or <b>Traversable</b>
      */
-    public function getIterator()
+    public function getIterator(): \Traversable
     {
         return new \ArrayIterator($this->objects);
     }
@@ -198,7 +198,7 @@ class Collection implements \IteratorAggregate, \Countable
      *
      * @return int The custom count as an integer. The return value is cast to an integer.
      */
-    public function count()
+    public function count(): int
     {
         return count($this->objects);
     }
