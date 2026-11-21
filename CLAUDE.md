@@ -8,11 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Remote: GitHub (`JostBaron/Ciconia`), not Gerrit. Push normally, not to `refs/for/*`. Commit subjects still use `[TASK]` / `[BUGFIX]`.
 - The same repo is also checked out at `../../Extensions/Ciconia`. Check which checkout you're meant to change.
-- `README.md` is the upstream README, so its install instructions (`kzykhys/ciconia`, PHP 5.4), badges and phar links are stale. `.travis.yml` is upstream too and targets PHP 5.4/5.5.
+- There is no CLI anymore: the upstream `Console` commands, `bin/` scripts and their tests were removed. Don't reintroduce symfony/console.
+- `README.md` is the upstream README, so its install instructions (`kzykhys/ciconia`, PHP 5.4) and badges are stale. `.travis.yml` is upstream too and targets PHP 5.4/5.5.
 
 ## Known broken state
 
-- **CLI is dead.** Commit `8494b41` removed `src/Ciconia/Console/` along with the symfony/console dependency, but `bin/ciconia` (still declared in `composer.json` `bin`) and `test/Ciconia/Console/*` still reference `Ciconia\Console\Application`.
 - **Tests don't run as-is.** `require-dev` has no PHPUnit, and its pins (`symfony/finder`/`stopwatch` `<2.5`) predate PHP 8. The tests extend `PHPUnit_Framework_TestCase` and use `@expectedException` annotations (PHPUnit ≤5 style), and `phpunit.xml.dist` uses the old schema (`syntaxCheck`, `<filter><whitelist>`). Running the suite on PHP 8.1 would mean modernizing it first. Ask before taking that on.
 
 Once a working PHPUnit setup exists, the intended invocation is:

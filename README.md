@@ -222,58 +222,6 @@ just create a class that implements `Ciconia\Renderer\RendererInterface`.
 
 See [Ciconia\Renderer\RendererInterface](src/Ciconia/Renderer/RendererInterface.php)
 
-Command Line Interface
-----------------------
-
-### Usage
-
-Basic Usage: (Outputs result to STDOUT)
-
-    ciconia /path/to/file.md
-
-Following command saves result to file:
-
-    ciconia /path/to/file.md > /path/to/file.html
-
-Or using pipe (On Windows in does't work):
-
-    echo "Markdown is **awesome**" | ciconia
-
-### Command Line Options
-
-```
- --gfm                 Activate Gfm extensions
- --compress (-c)       Remove whitespace between HTML tags
- --format (-f)         Output format (html|xhtml) (default: "html")
- --lint (-l)           Syntax check only (lint)
-```
-
-### Where is the script?
-
-CLI script will be installed in `vendor/bin/ciconia` by default.
-To change the location:
-
-> Yes, there are two ways an alternate vendor binary location can be specified:
->
-> 1. Setting the bin-dir configuration setting in composer.json
-> 2. Setting the environment variable COMPOSER_BIN_DIR
-
-[http://getcomposer.org/doc/articles/vendor-binaries.md](http://getcomposer.org/doc/articles/vendor-binaries.md)
-
-### Using PHAR version
-
-You can also use [single phar file][phar]
-
-```
-ciconia.phar /path/to/file.md
-```
-
-If you prefer access this command globally, download [ciconia.phar][phar] and move it into your `PATH`.
-
-```
-mv ciconia.phar /usr/local/bin/ciconia
-```
-
 Testing
 -------
 
@@ -302,7 +250,6 @@ Kazuyuki Hayashi (@kzykhys)
 
 
 [milestones]: https://github.com/kzykhys/Ciconia/issues/milestones
-[phar]: https://github.com/kzykhys/Ciconia/releases/download/v1.0.3/ciconia.phar
 [contributors]: https://github.com/kzykhys/Ciconia/graphs/contributors
 [textapi]: https://github.com/kzykhys/Text#api
 

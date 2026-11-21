@@ -1,7 +1,7 @@
 {
     "name": "jbaron/ciconia",
     "description": "The Markdown parser for PHP5.4",
-    "keywords": ["markdown", "parser", "cli"],
+    "keywords": ["markdown", "parser"],
     "license": "MIT",
     "authors": [
         {
@@ -31,7 +31,6 @@
     "suggest": {
         "kzykhys/pygments": ">=1.0"
     },
-    "bin": ["bin/ciconia"],
     "extra": {
         "branch-alias": {
             "dev-master": "1.1.x-dev"
