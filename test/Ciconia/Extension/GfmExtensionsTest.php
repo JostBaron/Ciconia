@@ -8,15 +8,16 @@ use Ciconia\Extension\Gfm\TaskListExtension;
 use Ciconia\Extension\Gfm\UrlAutoLinkExtension;
 use Ciconia\Extension\Gfm\WhiteSpaceExtension;
 use Symfony\Component\Finder\Finder;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests Ciconia\Extensions\Gfm\*
  *
- * @group Markdown
- * @group MarkdownGfm
- *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
+#[Group('Markdown')]
+#[Group('MarkdownGfm')]
 class GfmExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
@@ -28,9 +29,8 @@ class GfmExtensionsTest extends \PHPUnit\Framework\TestCase
      * @param string $name     Name of the test case
      * @param string $markdown The Markdown content
      * @param string $expected Expected output
-     *
-     * @dataProvider gfmProvider
      */
+    #[DataProvider('gfmProvider')]
     public function testGfmPatterns($name, $markdown, $expected)
     {
         $ciconia = new Ciconia();
@@ -56,9 +56,8 @@ class GfmExtensionsTest extends \PHPUnit\Framework\TestCase
      * @param string $name     Name of the test case
      * @param string $markdown The Markdown content
      * @param string $expected Expected output
-     *
-     * @dataProvider strictModeProvider
      */
+    #[DataProvider('strictModeProvider')]
     public function testStrictMode($name, $markdown, $expected)
     {
         $this->expectException(\Ciconia\Exception\SyntaxError::class);
@@ -81,9 +80,8 @@ class GfmExtensionsTest extends \PHPUnit\Framework\TestCase
      * @param $name
      * @param $markdown
      * @param $expected
-     *
-     * @dataProvider pygmentsModeProvider
      */
+    #[DataProvider('pygmentsModeProvider')]
     public function testPygmentsMode($name, $markdown, $expected)
     {
         // kzykhys/pygments relies on symfony/process' ProcessBuilder, which was removed in symfony/process 4.0.

@@ -4,20 +4,19 @@ use Ciconia\Extension\Textile\CommentExtension;
 use Ciconia\Extension\Textile\DefinitionListExtension;
 use Ciconia\Extension\Textile\HeaderExtension;
 use Symfony\Component\Finder\Finder;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests Ciconia\Extensions\Textile\*
  *
- * @group Textile
- *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
+#[Group('Textile')]
 class TextileExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
-    /**
-     * @dataProvider textileProvider
-     */
+    #[DataProvider('textileProvider')]
     public function testTextilePatterns($name, $textile, $expected)
     {
         $ciconia = new Ciconia();

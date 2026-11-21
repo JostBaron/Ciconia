@@ -26,7 +26,7 @@ The parser is event-driven: it does no AST work and instead runs successive rege
 
 ## Tests
 
-PHPUnit 10 (PHP 8.1+), configured in `phpunit.xml.dist`:
+`require-dev` allows PHPUnit `^10.5 || ^11.5 || ^12.5 || ^13.4`, so Composer picks the newest PHPUnit the running PHP supports (13 needs PHP 8.4+, 12 needs 8.3, 11 needs 8.2, 10 needs 8.1). Configured in `phpunit.xml.dist`:
 ```bash
 composer install
 vendor/bin/phpunit                                    # all
@@ -35,6 +35,13 @@ vendor/bin/phpunit test/Ciconia/Extension/CoreExtensionsTest.php
 vendor/bin/phpunit --filter testTextilePatterns
 composer update --prefer-lowest && vendor/bin/phpunit # check the symfony ^5.4 floor TYPO3 11 uses
 ```
-`composer.lock` is gitignored. Data providers must be `static`. The Pygments test is always skipped (see above).
+`composer.lock` is gitignored. Tests must work on every PHPUnit from 10.5 to 13: use attributes (`#[DataProvider]`, `#[Group]`), never doc-comment annotations (PHPUnit 12 removed them), keep data providers `static`, and use `expectException()`. The Pygments test is always skipped (see above).
+
+To test other PHP versions, use the official `php:<version>-cli` Docker images. They have neither `unzip` nor `git`, so resolve inside the container and install on the host. The `php:8.6-cli` image also lacks mbstring, which PHPUnit needs, so build a derived image with `docker-php-ext-install mbstring` (needs `libonig-dev`).
+```bash
+docker run --rm -u $(id -u):$(id -g) -e COMPOSER_HOME=/tmp/c -v $PWD:/app -v $(readlink -f $(which composer)):/usr/local/bin/composer:ro -w /app php:8.4-cli composer update --no-install
+composer install --ignore-platform-reqs
+docker run --rm -u $(id -u):$(id -g) -v $PWD:/app -w /app php:8.4-cli vendor/bin/phpunit
+```
 
 The tests are fixture-driven. Each `test/Ciconia/Extension/*ExtensionsTest.php` loads input/expected-output pairs (`*.md` or `*.textile` → `*.out`) from `test/Ciconia/Resources/<core|gfm|html|textile|options>/` through Finder-based data providers, renders the input with the matching extension set and compares the result to the `.out` exactly (line endings normalized). `Resources/core/markdown-testsuite/` is a vendored copy of karlcow/markdown-testsuite. To add a regression case, add a new fixture pair; you don't need a new test method.

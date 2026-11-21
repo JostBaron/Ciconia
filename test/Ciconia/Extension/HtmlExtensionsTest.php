@@ -3,20 +3,19 @@
 use Ciconia\Ciconia;
 use Ciconia\Renderer\XhtmlRenderer;
 use Symfony\Component\Finder\Finder;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests Ciconia\Extensions\Html\*
  *
- * @group Html
- *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
+#[Group('Html')]
 class HtmlExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
-    /**
-     * @dataProvider htmlProvider
-     */
+    #[DataProvider('htmlProvider')]
     public function testHtmlPatterns($name, $textile, $expected)
     {
         $ciconia = new Ciconia(new XhtmlRenderer());

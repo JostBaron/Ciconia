@@ -3,15 +3,16 @@
 use Ciconia\Ciconia;
 use Ciconia\Renderer\XhtmlRenderer;
 use Symfony\Component\Finder\Finder;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Tests Ciconia\Extensions\Core\*
  *
- * @group Markdown
- * @group MarkdownCore
- *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
+#[Group('Markdown')]
+#[Group('MarkdownCore')]
 class CoreExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
@@ -23,9 +24,8 @@ class CoreExtensionsTest extends \PHPUnit\Framework\TestCase
      * @param string $name     Name of the test case
      * @param string $markdown The Markdown content
      * @param string $expected Expected output
-     *
-     * @dataProvider markdownTestSuiteProvider
      */
+    #[DataProvider('markdownTestSuiteProvider')]
     public function testWithMarkdownTestSuite($name, $markdown, $expected)
     {
         $ciconia = new Ciconia(new XhtmlRenderer());
@@ -53,9 +53,8 @@ class CoreExtensionsTest extends \PHPUnit\Framework\TestCase
      * @param string $name     Name of the test case
      * @param string $markdown The Markdown content
      * @param string $expected Expected output
-     *
-     * @dataProvider strictModeProvider
      */
+    #[DataProvider('strictModeProvider')]
     public function testStrictMode($name, $markdown, $expected)
     {
         $this->expectException(\Ciconia\Exception\SyntaxError::class);
