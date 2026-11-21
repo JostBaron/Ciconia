@@ -11,7 +11,7 @@ use Symfony\Component\Finder\Finder;
  *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
-class HtmlExtensionsTest extends PHPUnit_Framework_TestCase
+class HtmlExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -34,7 +34,7 @@ class HtmlExtensionsTest extends PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function htmlProvider()
+    public static function htmlProvider()
     {
         $finder = Finder::create()
             ->in([__DIR__.'/../Resources/html', __DIR__.'/../Resources/core'])
@@ -42,7 +42,7 @@ class HtmlExtensionsTest extends PHPUnit_Framework_TestCase
             ->name('*.md')
             ->notName('link-automatic-email.md');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
@@ -50,7 +50,7 @@ class HtmlExtensionsTest extends PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    protected function processPatterns(Finder $finder)
+    protected static function processPatterns(Finder $finder)
     {
         $patterns = [];
 

@@ -11,24 +11,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - There is no CLI anymore: the upstream `Console` commands, `bin/` scripts and their tests were removed. Don't reintroduce symfony/console.
 - `README.md` is the upstream README, so its install instructions (`kzykhys/ciconia`, PHP 5.4) and badges are stale. `.travis.yml` is upstream too and targets PHP 5.4/5.5.
 
-## Known broken state
-
-- **Tests don't run as-is.** `require-dev` has no PHPUnit, and its pins (`symfony/finder`/`stopwatch` `<2.5`) predate PHP 8. The tests extend `PHPUnit_Framework_TestCase` and use `@expectedException` annotations (PHPUnit ≤5 style), and `phpunit.xml.dist` uses the old schema (`syntaxCheck`, `<filter><whitelist>`). Running the suite on PHP 8.1 would mean modernizing it first. Ask before taking that on.
-
-Once a working PHPUnit setup exists, the intended invocation is:
-```bash
-composer install
-vendor/bin/phpunit -c phpunit.xml.dist                       # all
-vendor/bin/phpunit --group MarkdownGfm                       # one group (Markdown, MarkdownGfm, ...)
-vendor/bin/phpunit test/Ciconia/Extension/CoreExtensionsTest.php
-```
-
 ## Architecture
 
 The parser is event-driven: it does no AST work and instead runs successive regex rewrites over a mutable string.
 
 - `Ciconia` (`src/Ciconia/Ciconia.php`) holds a renderer and a `Collection` of extensions keyed by `getName()`. When you add an extension whose name matches an existing one, it **replaces** that one, which is how you override a core behaviour. `render()` builds a fresh `Markdown` per call, registers every extension on it, then emits `initialize` → `block` → `finalize` on a single `Common\Text`.
-- `Markdown` is the per-render context and event emitter (`EmitterTrait`: `on($event, $cb, $priority = 10)` where lower priority runs earlier, then `emit()`). It also resolves the options (`tabWidth`, `nestedTagLevel`, `strict`, `pygments`) through symfony/options-resolver, appends the options array to every listener's arguments, and holds shared per-document state: `HashRegistry` (placeholders protecting already-rendered HTML from later regex passes) and the URL/title registries for reference-style links.
+- `Markdown` is the per-render context and event emitter (`EmitterTrait`: `on($event, $cb, $priority = 10)` where lower priority runs earlier, then `emit()`). Listeners with **equal** priority run in registration order (PHP 8's `usort` is stable; on PHP 5/7 it wasn't). Core extensions register first, so an opt-in extension that must run before a core one on the same text needs a strictly lower priority. For example, Textile definition lists use 29 to beat `Core\ListExtension` at 30. It also resolves the options (`tabWidth`, `nestedTagLevel`, `strict`, `pygments`; the last one is effectively dead, because the unmaintained `kzykhys/pygments` needs `symfony/process` < 4.0) through symfony/options-resolver, appends the options array to every listener's arguments, and holds shared per-document state: `HashRegistry` (placeholders protecting already-rendered HTML from later regex passes) and the URL/title registries for reference-style links.
 - Block-level extensions emit `inline`, `detab` and `outdent` themselves. Those are sub-events listeners call, not top-level phases.
 - `Common\Text` is a mutable string wrapper whose `replace()`/`replaceString()` do callback-based regex replacement. Most extension code consists of these calls.
 - Extensions (`src/Ciconia/Extension/{Core,Gfm,Html,Textile}`) implement `ExtensionInterface::register(Markdown)` + `getName()`. Implementing `RendererAwareInterface` or `EmitterAwareInterface` makes `Ciconia::registerExtensions()` inject the renderer or emitter. `Core\*` (Markdown.pl semantics) are loaded by default. `Gfm\*`, `Html\*` and `Textile\*` are opt-in.
@@ -38,4 +26,15 @@ The parser is event-driven: it does no AST work and instead runs successive rege
 
 ## Tests
 
-The tests are fixture-driven. Each `test/Ciconia/Extension/*ExtensionsTest.php` loads `*.md` / `*.out` pairs from `test/Ciconia/Resources/<core|gfm|html|textile|options>/` through Finder-based data providers, renders the `.md` with the matching extension set and compares the result to the `.out` exactly (line endings normalized). `Resources/core/markdown-testsuite/` is a vendored copy of karlcow/markdown-testsuite. To add a regression case, add a new fixture pair; you don't need a new test method.
+PHPUnit 10 (PHP 8.1+), configured in `phpunit.xml.dist`:
+```bash
+composer install
+vendor/bin/phpunit                                    # all
+vendor/bin/phpunit --group MarkdownGfm                # one group (Markdown, MarkdownGfm, Textile, ...)
+vendor/bin/phpunit test/Ciconia/Extension/CoreExtensionsTest.php
+vendor/bin/phpunit --filter testTextilePatterns
+composer update --prefer-lowest && vendor/bin/phpunit # check the symfony ^5.4 floor TYPO3 11 uses
+```
+`composer.lock` is gitignored. Data providers must be `static`. The Pygments test is always skipped (see above).
+
+The tests are fixture-driven. Each `test/Ciconia/Extension/*ExtensionsTest.php` loads input/expected-output pairs (`*.md` or `*.textile` → `*.out`) from `test/Ciconia/Resources/<core|gfm|html|textile|options>/` through Finder-based data providers, renders the input with the matching extension set and compares the result to the `.out` exactly (line endings normalized). `Resources/core/markdown-testsuite/` is a vendored copy of karlcow/markdown-testsuite. To add a regression case, add a new fixture pair; you don't need a new test method.

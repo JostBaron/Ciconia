@@ -17,7 +17,7 @@ use Symfony\Component\Finder\Finder;
  *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
-class GfmExtensionsTest extends PHPUnit_Framework_TestCase
+class GfmExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -58,10 +58,10 @@ class GfmExtensionsTest extends PHPUnit_Framework_TestCase
      * @param string $expected Expected output
      *
      * @dataProvider strictModeProvider
-     * @expectedException \Ciconia\Exception\SyntaxError
      */
     public function testStrictMode($name, $markdown, $expected)
     {
+        $this->expectException(\Ciconia\Exception\SyntaxError::class);
         $ciconia = new Ciconia();
         $ciconia->addExtensions([
             new FencedCodeBlockExtension(),
@@ -86,6 +86,11 @@ class GfmExtensionsTest extends PHPUnit_Framework_TestCase
      */
     public function testPygmentsMode($name, $markdown, $expected)
     {
+        // kzykhys/pygments relies on symfony/process' ProcessBuilder, which was removed in symfony/process 4.0.
+        if (!class_exists('KzykHys\\Pygments\\Pygments') || !class_exists('Symfony\\Component\\Process\\ProcessBuilder')) {
+            $this->markTestSkipped('kzykhys/pygments is not installed or not usable with the installed symfony/process.');
+        }
+
         $ciconia = new Ciconia();
         $ciconia->addExtensions([
             new FencedCodeBlockExtension()
@@ -99,40 +104,40 @@ class GfmExtensionsTest extends PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function gfmProvider()
+    public static function gfmProvider()
     {
         $finder = Finder::create()
             ->in(__DIR__.'/../Resources/gfm')
             ->files()
             ->name('*.md');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
      * @return array
      */
-    public function strictModeProvider()
+    public static function strictModeProvider()
     {
         $finder = Finder::create()
             ->in(__DIR__.'/../Resources/options/strict/gfm')
             ->files()
             ->name('*.md');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
      * @return array
      */
-    public function pygmentsModeProvider()
+    public static function pygmentsModeProvider()
     {
         $finder = Finder::create()
             ->in(__DIR__.'/../Resources/options/pygments')
             ->files()
             ->name('*.md');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
@@ -140,7 +145,7 @@ class GfmExtensionsTest extends PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    protected function processPatterns(Finder $finder)
+    protected static function processPatterns(Finder $finder)
     {
         $patterns = [];
 

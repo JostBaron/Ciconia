@@ -2,7 +2,7 @@
 
 use Ciconia\Common\Text;
 
-class TextTest extends \PHPUnit_Framework_TestCase
+class TextTest extends \PHPUnit\Framework\TestCase
 {
 
     public $class = '\Ciconia\\Common\\Text';
@@ -10,7 +10,7 @@ class TextTest extends \PHPUnit_Framework_TestCase
     public function testStringExpression()
     {
         $text = new Text('test');
-        $this->assertInternalType('string', (string) $text);
+        $this->assertIsString((string) $text);
         $this->assertEquals('test', (string) $text);
     }
 

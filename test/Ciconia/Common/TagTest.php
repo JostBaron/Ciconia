@@ -1,7 +1,7 @@
 <?php
 
 
-class TagTest extends \PHPUnit_Framework_TestCase
+class TagTest extends \PHPUnit\Framework\TestCase
 {
 
     public function testSetText()

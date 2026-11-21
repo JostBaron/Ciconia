@@ -310,4 +310,20 @@ class Text implements \Serializable
         $this->text = unserialize($serialized);
     }
 
+    /**
+     * @return array
+     */
+    public function __serialize(): array
+    {
+        return ['text' => $this->text];
+    }
+
+    /**
+     * @param array $data
+     */
+    public function __unserialize(array $data): void
+    {
+        $this->text = $data['text'];
+    }
+
 }

@@ -12,7 +12,7 @@ use Symfony\Component\Finder\Finder;
  *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
-class TextileExtensionsTest extends PHPUnit_Framework_TestCase
+class TextileExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -37,14 +37,14 @@ class TextileExtensionsTest extends PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function textileProvider()
+    public static function textileProvider()
     {
         $finder = Finder::create()
             ->in(__DIR__.'/../Resources/textile')
             ->files()
             ->name('*.textile');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
@@ -52,7 +52,7 @@ class TextileExtensionsTest extends PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    protected function processPatterns(Finder $finder)
+    protected static function processPatterns(Finder $finder)
     {
         $patterns = [];
 

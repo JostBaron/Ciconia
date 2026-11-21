@@ -3,7 +3,7 @@
 /**
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
-class CiconiaTest extends \PHPUnit_Framework_TestCase
+class CiconiaTest extends \PHPUnit\Framework\TestCase
 {
 
     public function testManipulateExtensions()

@@ -3,7 +3,7 @@
 use Ciconia\Markdown;
 use Ciconia\Renderer\HtmlRenderer;
 
-class MarkdownTest extends PHPUnit_Framework_TestCase
+class MarkdownTest extends \PHPUnit\Framework\TestCase
 {
 
     public function testDefaultOptions()

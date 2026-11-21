@@ -1,15 +1,13 @@
 <?php
 
 
-class SyntaxErrorTest extends \PHPUnit_Framework_TestCase
+class SyntaxErrorTest extends \PHPUnit\Framework\TestCase
 {
 
-    /**
-     * @expectedException Ciconia\Exception\SyntaxError
-     * @expectedExceptionMessage [link] Unable to find id "id" in Reference-style link at line 3
-     */
     public function testSyntaxErrorPointsRightLineNumber()
     {
+        $this->expectException(\Ciconia\Exception\SyntaxError::class);
+        $this->expectExceptionMessage('[link] Unable to find id "id" in Reference-style link at line 3');
         $md = new \Ciconia\Ciconia();
         $md->render(<<< EOL
 This is a paragraph

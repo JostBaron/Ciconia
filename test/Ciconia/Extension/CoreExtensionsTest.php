@@ -12,7 +12,7 @@ use Symfony\Component\Finder\Finder;
  *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
-class CoreExtensionsTest extends PHPUnit_Framework_TestCase
+class CoreExtensionsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -55,10 +55,10 @@ class CoreExtensionsTest extends PHPUnit_Framework_TestCase
      * @param string $expected Expected output
      *
      * @dataProvider strictModeProvider
-     * @expectedException \Ciconia\Exception\SyntaxError
      */
     public function testStrictMode($name, $markdown, $expected)
     {
+        $this->expectException(\Ciconia\Exception\SyntaxError::class);
         $ciconia = new Ciconia();
         $html    = $ciconia->render($markdown, ['strict' => true]);
 
@@ -68,7 +68,7 @@ class CoreExtensionsTest extends PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    public function markdownTestSuiteProvider()
+    public static function markdownTestSuiteProvider()
     {
         $finder = Finder::create()
             ->in(__DIR__.'/../Resources/core')
@@ -76,20 +76,20 @@ class CoreExtensionsTest extends PHPUnit_Framework_TestCase
             ->name('*.md')
             ->notName('link-automatic-email.md');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
      * @return array
      */
-    public function strictModeProvider()
+    public static function strictModeProvider()
     {
         $finder = Finder::create()
             ->in(__DIR__.'/../Resources/options/strict/core')
             ->files()
             ->name('*.md');
 
-        return $this->processPatterns($finder);
+        return self::processPatterns($finder);
     }
 
     /**
@@ -97,7 +97,7 @@ class CoreExtensionsTest extends PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    protected function processPatterns(Finder $finder)
+    protected static function processPatterns(Finder $finder)
     {
         $patterns = [];
 

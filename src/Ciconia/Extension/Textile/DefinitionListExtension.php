@@ -28,8 +28,8 @@ class DefinitionListExtension implements ExtensionInterface, RendererAwareInterf
      */
     public function register(Markdown $markdown)
     {
-        $markdown->on('block', array($this, 'processDefinitionList'), 30);
-        $markdown->on('block', array($this, 'processWikiDefinitionList'), 30);
+        $markdown->on('block', array($this, 'processDefinitionList'), 29);
+        $markdown->on('block', array($this, 'processWikiDefinitionList'), 29);
     }
 
     /**

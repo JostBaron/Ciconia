@@ -7,7 +7,7 @@ use Ciconia\Common\Collection;
  *
  * @author Kazuyuki Hayashi <hayashi@siance.co.jp>
  */
-class CollectionTest extends \PHPUnit_Framework_TestCase
+class CollectionTest extends \PHPUnit\Framework\TestCase
 {
 
     public function testAdd()
@@ -21,11 +21,9 @@ class CollectionTest extends \PHPUnit_Framework_TestCase
         $this->assertEquals(2, $array[1]);
     }
 
-    /**
-     * @expectedException OutOfBoundsException
-     */
     public function testGet()
     {
+        $this->expectException(\OutOfBoundsException::class);
         $collection = new Collection();
         $collection->set('foo', 'bar');
 
