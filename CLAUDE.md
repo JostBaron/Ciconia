@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`jbaron/ciconia` is Jost Baron's fork of Kazuyuki Hayashi's `kzykhys/ciconia`, an extensible Markdown parser written in plain PHP with no TYPO3 dependency. The fork exists so that `Extensions/markdown` (`meinbauernhof/markdown`, which requires `jbaron/ciconia: ^2.0`) keeps working on PHP 8.1+ and TYPO3 11. Recent work has been compatibility fixes only (symfony/options-resolver `^5.4 || ^6.1`, PHP 8.1 `IteratorAggregate`/`Countable` signatures). Keep the public API stable, because `Extensions/markdown` subclasses `HtmlRenderer` and adds its own extensions.
+`jbaron/ciconia` is Jost Baron's fork of Kazuyuki Hayashi's `kzykhys/ciconia`, an extensible Markdown parser written in plain PHP with no TYPO3 dependency. The fork exists so that `Extensions/markdown` (`meinbauernhof/markdown`, which requires `jbaron/ciconia: ^2.0`) keeps working on modern PHP and TYPO3. Target: PHP 8.1 through 8.6+ and TYPO3 11 through 14+, so symfony/options-resolver stays at `^5.4 || ^6.1 || ^7.0 || ^8.0` (TYPO3 12 needs ^6.4/^7.0, TYPO3 13/14 need ^7.4). Don't use syntax newer than PHP 8.1, and don't drop older symfony majors without asking. Keep the public API stable, because `Extensions/markdown` subclasses `HtmlRenderer` and adds its own extensions.
 
 - Remote: GitHub (`JostBaron/Ciconia`), not Gerrit. Push normally, not to `refs/for/*`. Commit subjects still use `[TASK]` / `[BUGFIX]`.
 - The same repo is also checked out at `../../Extensions/Ciconia`. Check which checkout you're meant to change.
