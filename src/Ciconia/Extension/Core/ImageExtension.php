@@ -68,7 +68,7 @@ class ImageExtension implements ExtensionInterface, RendererAwareInterface
                   \]
                 #)
             }xs',
-            function (Text $whole, Text $alt, Text $id = null) use ($options) {
+            function (Text $whole, Text $alt, Text|null $id = null) use ($options) {
                 $result = null;
 
                 if ($id->lower() == '') {
@@ -142,9 +142,9 @@ class ImageExtension implements ExtensionInterface, RendererAwareInterface
                 Text $whole,
                 Text $alt,
                 Text $url,
-                Text $a = null,
-                Text $q = null,
-                Text $title = null
+                Text|null $a = null,
+                Text|null $q = null,
+                Text|null $title = null
             ) use ($options) {
                 $this->markdown->emit('escape.special_chars', [$alt->replace('/(?<!\\\\)_/', '\\\\_')]);
 

@@ -57,7 +57,7 @@ class Markdown implements EmitterInterface
      * @param Common\Text                $rawContent [optional] The whole content
      * @param array                      $options    [optional] An array of options
      */
-    public function __construct(RendererInterface $renderer, Text $rawContent = null, array $options = array())
+    public function __construct(RendererInterface $renderer, Text|null $rawContent = null, array $options = array())
     {
         if ($renderer instanceof EmitterAwareInterface) {
             $renderer->setEmitter($this);

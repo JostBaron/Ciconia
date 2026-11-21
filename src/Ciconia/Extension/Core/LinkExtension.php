@@ -67,7 +67,7 @@ class LinkExtension implements ExtensionInterface, RendererAwareInterface
                 [ \t]*
             )?  # title is optional
             (?:\n+|\Z)
-        }xm', function (Text $whole, Text $id, Text $url, Text $title = null) {
+        }xm', function (Text $whole, Text $id, Text $url, Text|null $title = null) {
             $id->lower();
             $this->markdown->emit('escape.special_chars', [$url->replace('/(?<!\\\\)_/', '\\\\_')]);
             $this->markdown->getUrlRegistry()->set($id, htmlspecialchars($url, ENT_QUOTES, 'UTF-8', false));
@@ -106,7 +106,7 @@ class LinkExtension implements ExtensionInterface, RendererAwareInterface
                 (.*?)       # id = $3
               \]
             #)
-        }xs', function (Text $whole, Text $linkText, Text $id = null) use ($options) {
+        }xs', function (Text $whole, Text $linkText, Text|null $id = null) use ($options) {
             if (is_null($id) || (string) $id == '') {
                 $id = new Text($linkText);
             }
@@ -169,7 +169,7 @@ class LinkExtension implements ExtensionInterface, RendererAwareInterface
                 )?          # title is optional
               \)
             #)
-        }xs', function (Text $whole, Text $linkText, Text $url, Text $a = null, Text $q = null, Text $title = null) {
+        }xs', function (Text $whole, Text $linkText, Text $url, Text|null $a = null, Text|null $q = null, Text|null $title = null) {
             $url->escapeHtml()->replace('/(?<!\\\\)_/', '\\\\_');
             $this->markdown->emit('escape.special_chars', [$url]);
 

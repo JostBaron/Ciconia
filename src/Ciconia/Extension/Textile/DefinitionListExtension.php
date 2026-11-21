@@ -79,7 +79,7 @@ class DefinitionListExtension implements ExtensionInterface, RendererAwareInterf
                 )
                 \n
             }smx',
-            function (Text $w, Text $item, Text $definition, Text $c, Text $dd1, Text $multiLine, Text $dd2 = null) {
+            function (Text $w, Text $item, Text $definition, Text $c, Text $dd1, Text $multiLine, Text|null $dd2 = null) {
                 $dt = Tag::create('dt')->setText($definition->trim());
                 $dd = Tag::create('dd');
 

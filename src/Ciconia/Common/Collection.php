@@ -178,7 +178,7 @@ class Collection implements \IteratorAggregate, \Countable
      *
      * @return Collection
      */
-    public function filter(callable $callable = null)
+    public function filter(callable|null $callable = null)
     {
         return new static(array_filter($this->objects, $callable));
     }

@@ -39,7 +39,7 @@ class Ciconia
     /**
      * @param RendererInterface $renderer
      */
-    public function __construct(RendererInterface $renderer = null)
+    public function __construct(RendererInterface|null $renderer = null)
     {
         $this->extensions = new Collection();
         $this->renderer = $renderer;

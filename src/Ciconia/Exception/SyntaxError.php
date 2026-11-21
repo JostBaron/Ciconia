@@ -48,10 +48,10 @@ class SyntaxError extends MarkdownException
      */
     public function __construct(
         $message = '',
-        ExtensionInterface $extension = null,
-        Text $text = null,
-        Markdown $markdown = null,
-        \Exception $previous = null
+        ExtensionInterface|null $extension = null,
+        Text|null $text = null,
+        Markdown|null $markdown = null,
+        \Exception|null $previous = null
     ) {
         parent::__construct('', 0, $previous);
 
