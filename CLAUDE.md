@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Remote: GitHub (`JostBaron/Ciconia`), not Gerrit. Push normally, not to `refs/for/*`. Commit subjects still use `[TASK]` / `[BUGFIX]`.
 - The same repo is also checked out at `../../Extensions/Ciconia`. Check which checkout you're meant to change.
 - There is no CLI anymore: the upstream `Console` commands, `bin/` scripts and their tests were removed. Don't reintroduce symfony/console.
-- `README.md` is the upstream README, so its install instructions (`kzykhys/ciconia`, PHP 5.4) and badges are stale. `.travis.yml` is upstream too and targets PHP 5.4/5.5.
+- `README.md` is the upstream README, so its install instructions (`kzykhys/ciconia`, PHP 5.4) and badges are stale. There is no CI setup.
 
 ## Architecture
 
