@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`jbaron/ciconia` is Jost Baron's fork of Kazuyuki Hayashi's `kzykhys/ciconia`, an extensible Markdown parser written in plain PHP with no TYPO3 dependency. The fork exists so that `Extensions/markdown` (`meinbauernhof/markdown`, which requires `jbaron/ciconia: ^2.0`) keeps working on modern PHP and TYPO3. Target: PHP 8.1 through 8.6+ and TYPO3 11 through 14+, so symfony/options-resolver stays at `^5.4 || ^6.1 || ^7.0 || ^8.0` (TYPO3 12 needs ^6.4/^7.0, TYPO3 13/14 need ^7.4). Don't use syntax newer than PHP 8.1, and don't drop older symfony majors without asking. Keep the public API stable, because `Extensions/markdown` subclasses `HtmlRenderer` and adds its own extensions.
+`jbaron/ciconia` is Jost Baron's fork of Kazuyuki Hayashi's `kzykhys/ciconia`, an extensible Markdown parser written in plain PHP with no TYPO3 dependency. The fork exists so that `Extensions/markdown` (`meinbauernhof/markdown`, which requires `jbaron/ciconia: ^2.0`) keeps working on modern PHP and TYPO3. Target: PHP 8.2 through 8.6+ and TYPO3 11 through 14+, so symfony/options-resolver stays at `^5.4 || ^6.1 || ^7.0 || ^8.0` (TYPO3 12 needs ^6.4/^7.0, TYPO3 13/14 need ^7.4). Don't use syntax newer than PHP 8.2, and don't drop older symfony majors without asking. Keep the public API stable, because `Extensions/markdown` subclasses `HtmlRenderer` and adds its own extensions.
 
 - Remote: GitHub (`JostBaron/Ciconia`), not Gerrit. Push normally, not to `refs/for/*`. Commit subjects still use `[TASK]` / `[BUGFIX]`.
 - The same repo is also checked out at `../../Extensions/Ciconia`. Check which checkout you're meant to change.
@@ -26,7 +26,7 @@ The parser is event-driven: it does no AST work and instead runs successive rege
 
 ## Tests
 
-`require-dev` allows PHPUnit `^10.5 || ^11.5 || ^12.5 || ^13.4`, so Composer picks the newest PHPUnit the running PHP supports (13 needs PHP 8.4+, 12 needs 8.3, 11 needs 8.2, 10 needs 8.1). Configured in `phpunit.xml.dist`:
+`require-dev` allows PHPUnit `^11.5 || ^12.5 || ^13.4`, so Composer picks the newest PHPUnit the running PHP supports (13 needs PHP 8.4+, 12 needs 8.3, 11 needs 8.2). Configured in `phpunit.xml.dist`:
 ```bash
 composer install
 vendor/bin/phpunit                                    # all
@@ -35,7 +35,7 @@ vendor/bin/phpunit test/Ciconia/Extension/CoreExtensionsTest.php
 vendor/bin/phpunit --filter testTextilePatterns
 composer update --prefer-lowest && vendor/bin/phpunit # check the symfony ^5.4 floor TYPO3 11 uses
 ```
-`composer.lock` is gitignored. Tests must work on every PHPUnit from 10.5 to 13: use attributes (`#[DataProvider]`, `#[Group]`), never doc-comment annotations (PHPUnit 12 removed them), keep data providers `static`, and use `expectException()`. The Pygments test is always skipped (see above).
+`composer.lock` is gitignored. Tests must work on every PHPUnit from 11.5 to 13: use attributes (`#[DataProvider]`, `#[Group]`), never doc-comment annotations (PHPUnit 12 removed them), keep data providers `static`, and use `expectException()`. The Pygments test is always skipped (see above).
 
 To test other PHP versions, use the official `php:<version>-cli` Docker images. They have neither `unzip` nor `git`, so resolve inside the container and install on the host. The `php:8.6-cli` image also lacks mbstring, which PHPUnit needs, so build a derived image with `docker-php-ext-install mbstring` (needs `libonig-dev`).
 ```bash
