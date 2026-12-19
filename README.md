@@ -1,11 +1,9 @@
 Ciconia - A New Markdown Parser for PHP
 =======================================
 
-[![Latest Stable Version](https://poser.pugx.org/kzykhys/ciconia/v/stable.png)](https://packagist.org/packages/kzykhys/ciconia)
-[![Coverage Status](https://coveralls.io/repos/kzykhys/Ciconia/badge.png?branch=master)](https://coveralls.io/r/kzykhys/Ciconia?branch=master)
-[![SensioLabsInsight](https://insight.sensiolabs.com/projects/d0ca7ab7-c342-4f04-8f67-b7d74c2fdb66/mini.png)](https://insight.sensiolabs.com/projects/d0ca7ab7-c342-4f04-8f67-b7d74c2fdb66)
+An extensible Markdown parser for PHP.
+This is a fork of [kzykhys/ciconia](https://github.com/kzykhys/Ciconia) that is kept compatible with current PHP and Symfony versions.
 
-The Markdown parser for PHP5.4, it is fully extensible.
 Ciconia is the collection of extension, so you can replace, add or remove each parsing mechanism.
 
 [**Try Demo**][ciconia-demo] / [**Docs**][ciconia-docs] / [**Supported Syntax**][ciconia-syntax] / [**API Reference**][ciconia-api]
@@ -26,18 +24,24 @@ Ciconia is the collection of extension, so you can replace, add or remove each p
 Requirements
 ------------
 
-* PHP5.4+
+* PHP 8.2+
 * Composer
 
 Installation
 ------------
 
-create a `composer.json`
+The package is not on Packagist, so add this repository to your `composer.json`:
 
 ``` json
 {
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/JostBaron/Ciconia"
+        }
+    ],
     "require": {
-        "kzykhys/ciconia": "~1.0.0"
+        "jbaron/ciconia": "^3.0"
     }
 }
 ```
@@ -45,7 +49,7 @@ create a `composer.json`
 and run
 
 ```
-php composer.phar install
+composer update jbaron/ciconia
 ```
 
 Usage
@@ -227,10 +231,10 @@ Testing
 Install or update `dev` dependencies.
 
 ```
-php composer.phar update --dev
+composer update
 ```
 
-and run `phpunit`
+and run `vendor/bin/phpunit`
 
 License
 -------
@@ -245,7 +249,7 @@ Feel free to fork this repository and send a pull request. ([A list of contribut
 Author
 ------
 
-Kazuyuki Hayashi (@kzykhys)
+Kazuyuki Hayashi (@kzykhys), fork maintained by Jost Baron (@JostBaron)
 
 
 [milestones]: https://github.com/kzykhys/Ciconia/issues/milestones

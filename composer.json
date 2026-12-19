@@ -1,6 +1,6 @@
 {
     "name": "jbaron/ciconia",
-    "description": "The Markdown parser for PHP5.4",
+    "description": "An extensible Markdown parser for PHP",
     "keywords": ["markdown", "parser"],
     "license": "MIT",
     "authors": [

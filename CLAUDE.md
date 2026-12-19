@@ -9,7 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Remote: GitHub (`JostBaron/Ciconia`), not Gerrit. Push normally, not to `refs/for/*`. Commit subjects still use `[TASK]` / `[BUGFIX]`.
 - The same repo is also checked out at `../../Extensions/Ciconia`. Check which checkout you're meant to change.
 - There is no CLI anymore: the upstream `Console` commands, `bin/` scripts and their tests were removed. Don't reintroduce symfony/console.
-- `README.md` is the upstream README, so its install instructions (`kzykhys/ciconia`, PHP 5.4) and badges are stale. There is no CI setup.
+- `README.md` is the upstream README with the requirements and install instructions adapted to the fork; its demo and docs links still point to upstream.
+- CI: `.github/workflows/tests.yaml` runs the tests on PHP 8.2 to 8.6, each with the lowest and highest allowed dependencies.
 
 ## Architecture
 
